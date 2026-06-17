@@ -1,0 +1,97 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced AI Price Predictor</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background-color: #f4f4f9; }
+        .card { background: white; padding: 30px; border-radius: 10px; max-width: 500px; margin: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .field { margin-bottom: 15px; }
+        .full-width { grid-column: span 2; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px;}
+        input, select { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
+        button { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; font-weight: bold; margin-top: 10px;}
+        button:hover { background-color: #0056b3; }
+        .result { margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 5px; text-align: center; font-size: 22px; font-weight: bold; border: 1px solid #c3e6cb;}
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2 style="text-align: center; margin-top: 0;">🏠 AI Real Estate Predictor</h2>
+        <p style="text-align: center; color: #666; font-size: 14px;">Powered by Random Forest Pipeline</p>
+        
+        <form method="POST">
+            <div class="grid-container">
+                <!-- Numeric Inputs -->
+                <div class="field">
+                    <label>Living Area (Sq Ft):</label>
+                    <input type="number" name="area" required min="100" max="20000" value="{{ request.form.get('area', '2000') }}">
+                </div>
+                <div class="field">
+                    <label>Year Built:</label>
+                    <input type="number" name="year" required min="1800" max="2025" value="{{ request.form.get('year', '2010') }}">
+                </div>
+                <div class="field">
+                    <label>Overall Quality (1-10):</label>
+                    <input type="number" name="quality" required min="1" max="10" value="{{ request.form.get('quality', '7') }}">
+                </div>
+                <div class="field">
+                    <label>Total Bathrooms:</label>
+                    <input type="number" name="baths" step="0.5" required min="0" max="15" value="{{ request.form.get('baths', '2.5') }}">
+                </div>
+                <div class="field">
+                    <label>Basement Size (Sq Ft):</label>
+                    <input type="number" name="bsmt" required min="0" max="10000" value="{{ request.form.get('bsmt', '800') }}">
+                </div>
+                <div class="field">
+                    <label>Garage Capacity (Cars):</label>
+                    <input type="number" name="garage" required min="0" max="10" value="{{ request.form.get('garage', '2') }}">
+                </div>
+
+                <!-- Text (Categorical) Inputs -->
+                <div class="field full-width">
+                    <label>Neighborhood:</label>
+                    <select name="neighborhood" required>
+                        <option value="CollgCr" {% if request.form.get('neighborhood', 'CollgCr') == 'CollgCr' %}selected{% endif %}>College Creek (Average)</option>
+                        <option value="NoRidge" {% if request.form.get('neighborhood') == 'NoRidge' %}selected{% endif %}>Northridge (Luxury)</option>
+                        <option value="Edwards" {% if request.form.get('neighborhood') == 'Edwards' %}selected{% endif %}>Edwards (Affordable)</option>
+                        <option value="OldTown" {% if request.form.get('neighborhood') == 'OldTown' %}selected{% endif %}>Old Town (Historic)</option>
+                        <option value="Somerst" {% if request.form.get('neighborhood') == 'Somerst' %}selected{% endif %}>Somerset (Newer)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Kitchen Quality:</label>
+                    <select name="kitchen_qual" required>
+                        <option value="Ex" {% if request.form.get('kitchen_qual') == 'Ex' %}selected{% endif %}>Excellent</option>
+                        <option value="Gd" {% if request.form.get('kitchen_qual') == 'Gd' %}selected{% endif %}>Good</option>
+                        <option value="TA" {% if request.form.get('kitchen_qual', 'TA') == 'TA' %}selected{% endif %}>Typical / Average</option>
+                        <option value="Fa" {% if request.form.get('kitchen_qual') == 'Fa' %}selected{% endif %}>Fair</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Exterior Quality:</label>
+                    <select name="exter_qual" required>
+                        <option value="Ex" {% if request.form.get('exter_qual') == 'Ex' %}selected{% endif %}>Excellent</option>
+                        <option value="Gd" {% if request.form.get('exter_qual') == 'Gd' %}selected{% endif %}>Good</option>
+                        <option value="TA" {% if request.form.get('exter_qual', 'TA') == 'TA' %}selected{% endif %}>Typical / Average</option>
+                        <option value="Fa" {% if request.form.get('exter_qual') == 'Fa' %}selected{% endif %}>Fair</option>
+                    </select>
+                </div>
+            </div>    
+                
+            <button type="submit">Predict Price</button>
+
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                Estimated Value:<br> {{ prediction }}
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
