@@ -1,8 +1,9 @@
 import pandas as pd
+import numpy as np
 import joblib
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split , GridSearchCV
-from sklearn.metrics import mean_absolute_error
+from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OneHotEncoder
@@ -63,9 +64,9 @@ model=Pipeline(steps=[
 
 
 param_grid = {
-    'regressor__n_estimators': [100, 200, 300],
-    'regressor__max_depth': [None, 10, 20],
-    'regressor__min_samples_split': [2, 5, 10]
+    'regressor__n_estimators': [100,150],
+    'regressor__max_depth': [12,15],
+    'regressor__min_samples_split': [2, 5]
 }
 # Split the dataset into training and testing sets
 X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2,random_state=42)
@@ -80,7 +81,7 @@ grid_search = GridSearchCV(
     verbose=2                                  # Print updates to the screen so we can watch it work
 )
 
-print("Starting Grid Search... building 27 different factories (tested 3 times each = 81 runs)...")
+print("Starting Grid Search... 8 combinations x 3 folds = 24 fits...")
 grid_search.fit(X_train,y_train)
 
 print(f"The best settings found were:{grid_search.best_params_}")
@@ -90,9 +91,11 @@ best_model=grid_search.best_estimator_
 predictions=best_model.predict(X_test)
 mae=mean_absolute_error(y_test,predictions)
 print(f"Mae: ${mae:,.2f}")
+print(f"R2: {r2_score(y_test, predictions):.3f}")
+print(f"Baseline MAE: ${mean_absolute_error(y_test, np.full(len(y_test), y_train.mean())):,.0f}")
 
-# Save the trained model to a file
-joblib.dump(best_model,'house_price_model.pkl')
+# Saves the final model with compression (Level 3) to shrink size down to ~3MB
+joblib.dump(best_model, 'house_price_model.pkl', compress=3)
 print("Model saved successfully.")
 
 
