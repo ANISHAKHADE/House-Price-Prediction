@@ -99,27 +99,3 @@ joblib.dump(best_model, 'house_price_model.pkl', compress=3)
 print("Model saved successfully.")
 
 
-
-
-# '''
-
-'''
-# Make predictions on the test set and evaluate the model
-predictions=model.predict(X_test)
-mae=mean_absolute_error(y_test,predictions)
-print(f'Mean Absolute Error: {mae:,.2f}')
-
-# Save the trained model to a file
-joblib.dump(model,'house_price_model.pkl')
-print("Model saved successfully.")
-'''
-# # --------------
-# # Let's print the shape just to confirm we have the right data
-# # print(f"Our X data now has {X.shape[1]} columns!")
-# # --------------
-# # --------------
-# # model=LinearRegression()
-# # model=RandomForestRegressor(n_estimators=100,random_state=42)
-# # --------------
-
-# '''
